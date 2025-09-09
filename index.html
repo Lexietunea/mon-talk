@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Monad Talk - On-Chain Social Network</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="logo-icon">💬</div>
+        <h1>Monad Talk</h1>
+      </div>
+
+      <div class="wallet-info">
+        <div class="wallet-address" id="walletAddress">Not connected</div>
+        <button class="connect-btn" id="connectBtn">Connect Wallet</button>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <aside class="sidebar">
+        <h2>Network Stats</h2>
+        <div class="stats">
+          <div class="stat-item"><span>Block Height:</span><span id="blockHeight">-</span></div>
+          <div class="stat-item"><span>Gas Price:</span><span id="gasPrice">-</span></div>
+          <div class="stat-item"><span>Total Posts:</span><span id="totalPosts">-</span></div>
+          <div class="stat-item"><span>Active Users:</span><span id="activeUsers">-</span></div>
+        </div>
+      </aside>
+
+      <section class="feed">
+        <div class="post-form">
+          <h3>Share your thoughts on-chain</h3>
+          <textarea id="postContent" placeholder="What's on your mind? (will be a blockchain tx)"></textarea>
+          <button class="post-btn" id="postBtn" disabled>Post to Blockchain</button>
+          <div id="txStatus" style="margin-top:10px;color:#ffd;">&nbsp;</div>
+        </div>
+
+        <div class="posts-container" id="postsContainer">
+          <!-- Live posts will appear here after connecting -->
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>Monad Talk - The decentralized social network on Monad Blockchain.</p>
+      <p>Created By Diverse</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract MonadTalk {
+    struct Post {
+        uint256 id;
+        address author;
+        string content;
+        uint256 timestamp;
+        uint256 likes;
+    }
+    
+    uint256 public postCount;
+    mapping(uint256 => Post) public posts;
+    mapping(address => uint256) public userPostCount;
+    
+    event PostCreated(
+        uint256 id,
+        address indexed author,
+        string content,
+        uint256 timestamp
+    );
+    
+    event PostLiked(
+        uint256 id,
+        address indexed liker,
+        uint256 likeCount
+    );
+    
+    function createPost(string memory _content) public {
+        require(bytes(_content).length > 0, "Content cannot be empty");
+        require(bytes(_content).length < 280, "Content too long");
+        
+        postCount++;
+        posts[postCount] = Post(
+            postCount,
+            msg.sender,
+            _content,
+            block.timestamp,
+            0
+        );
+        
+        userPostCount[msg.sender]++;
+        
+        emit PostCreated(postCount, msg.sender, _content, block.timestamp);
+    }
+    
+    function likePost(uint256 _id) public {
+        require(_id > 0 && _id <= postCount, "Post does not exist");
+        
+        Post storage post = posts[_id];
+        post.likes++;
+        
+        emit PostLiked(_id, msg.sender, post.likes);
+    }
+    
+    function getPost(uint256 _id) public view returns (
+        uint256,
+        address,
+        string memory,
+        uint256,
+        uint256
+    ) {
+        require(_id > 0 && _id <= postCount, "Post does not exist");
+        
+        Post memory post = posts[_id];
+        return (
+            post.id,
+            post.author,
+            post.content,
+            post.timestamp,
+            post.likes
+        );
+    }
+    
+    function getRecentPosts(uint256 _count) public view returns (Post[] memory) {
+        uint256 count = _count;
+        if (count > postCount) {
+            count = postCount;
+        }
+        
+        Post[] memory recentPosts = new Post[](count);
+        uint256 currentIndex = 0;
+        
+        for (uint256 i = postCount; i > postCount - count; i--) {
+            recentPosts[currentIndex] = posts[i];
+            currentIndex++;
+        }
+        
+        return recentPosts;
+    }
+}
